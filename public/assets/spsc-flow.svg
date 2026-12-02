@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 520 190" width="520" height="190" role="img" aria-label="C++17 SPSC Ring Buffer showing producer and consumer on isolated 64-byte cache lines">
+  <rect width="520" height="190" rx="6" fill="#FAF8F4" stroke="#DAD5CC" stroke-width="1.2"/>
+  <text x="20" y="26" font-family="ui-monospace, monospace" font-size="11" fill="#635F59" letter-spacing="1">FIG. 03 — CACHE-LINE ISOLATED SPSC RING BUFFER</text>
+  <line x1="20" y1="36" x2="500" y2="36" stroke="#DAD5CC" stroke-width="1"/>
+
+  <rect x="20" y="52" width="146" height="116" rx="4" fill="#F4F1EA" stroke="#181818" stroke-width="1.2"/>
+  <text x="30" y="74" font-family="ui-monospace, monospace" font-size="11" fill="#C93E1F" font-weight="600">PRODUCER</text>
+  <text x="30" y="98" font-family="ui-monospace, monospace" font-size="11.5" fill="#181818">alignas(64)</text>
+  <text x="30" y="116" font-family="ui-monospace, monospace" font-size="11.5" fill="#181818">head_</text>
+  <text x="30" y="142" font-family="ui-monospace, monospace" font-size="10.5" fill="#635F59">store(release)</text>
+
+  <line x1="166" y1="110" x2="181" y2="110" stroke="#E65332" stroke-width="1.5"/>
+  <polygon points="181,106 187,110 181,114" fill="#E65332"/>
+
+  <rect x="187" y="52" width="146" height="116" rx="4" fill="#181818"/>
+  <text x="197" y="74" font-family="ui-monospace, monospace" font-size="11" fill="#F47152" font-weight="600">2^k BUFFER</text>
+  <text x="197" y="98" font-family="ui-monospace, monospace" font-size="11.5" fill="#F4F1EA">&amp; kMask</text>
+  <text x="197" y="118" font-family="ui-monospace, monospace" font-size="11" fill="#DAD5CC">uint64_t slots</text>
+  <text x="197" y="142" font-family="ui-monospace, monospace" font-size="10.5" fill="#DAD5CC">424 ns p99 RTT</text>
+
+  <line x1="333" y1="110" x2="348" y2="110" stroke="#E65332" stroke-width="1.5"/>
+  <polygon points="348,106 354,110 348,114" fill="#E65332"/>
+
+  <rect x="354" y="52" width="146" height="116" rx="4" fill="#F4F1EA" stroke="#181818" stroke-width="1.2"/>
+  <text x="364" y="74" font-family="ui-monospace, monospace" font-size="11" fill="#C93E1F" font-weight="600">CONSUMER</text>
+  <text x="364" y="98" font-family="ui-monospace, monospace" font-size="11.5" fill="#181818">alignas(64)</text>
+  <text x="364" y="116" font-family="ui-monospace, monospace" font-size="11.5" fill="#181818">tail_</text>
+  <text x="364" y="142" font-family="ui-monospace, monospace" font-size="10.5" fill="#635F59">load(acquire)</text>
+</svg>

@@ -1,0 +1,386 @@
+---
+import Layout from '../layouts/Layout.astro';
+---
+
+<Layout>
+  <header class="site-header">
+    <div class="container nav-inner">
+      <a class="brand" href="#top">PRASANNA MARIHALKAR</a>
+      <button
+        id="menu-toggle"
+        class="menu-toggle"
+        type="button"
+        aria-expanded="false"
+        aria-controls="primary-nav"
+      >
+        Menu
+      </button>
+      <nav aria-label="Primary navigation">
+        <ul id="primary-nav" class="nav-links">
+          <li><a href="#work">Selected work</a></li>
+          <li><a href="#more-work">More work</a></li>
+          <li><a href="#about">About</a></li>
+          <li><a href="#contact">Contact</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main-content">
+    <!-- SECTION 1: HERO -->
+    <section id="top" class="hero">
+      <div class="container hero-grid">
+        <div>
+          <p class="eyebrow">PES University · Computer Science</p>
+          <h1>I build software that performs under pressure.</h1>
+          <p class="hero-lead">
+            Computer Science undergraduate focused on C++, systems engineering, Linux networking,
+            performance, and reliable backend infrastructure.
+          </p>
+          <div class="hero-actions">
+            <a class="btn-primary" href="#work">Explore selected work</a>
+            <a class="btn-secondary" href="#contact">Get in touch</a>
+            <span class="hero-inline-links">
+              <a href="https://github.com/PrasannaMarihalkar" target="_blank" rel="noopener noreferrer">GitHub</a>
+              <a href="https://linkedin.com/in/prasanna-marihalkar-a4162a332" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+            </span>
+          </div>
+        </div>
+
+        <aside class="hero-spec" aria-label="Engineering focus summary">
+          <div class="spec-row">
+            <span class="spec-label">Positioning</span>
+            <span class="spec-value">Systems, performance &amp; reliable backend infrastructure</span>
+          </div>
+          <div class="spec-row">
+            <span class="spec-label">Core stack</span>
+            <span class="spec-value">C++17/20 · Linux · POSIX sockets · PostgreSQL · Python · TypeScript</span>
+          </div>
+          <div class="spec-row">
+            <span class="spec-label">Verification</span>
+            <span class="spec-value">ASan · UBSan · TSan · Reproducible harnesses · CI</span>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- SECTION 2: SELECTED WORK -->
+    <section id="work" class="section">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <p class="section-kicker">Selected Work</p>
+            <h2 class="section-title">Three systems, built and verified end to end.</h2>
+          </div>
+          <p class="section-note">
+            Each project separates personal ownership from team scope and ties performance or correctness claims to reproducible tests.
+          </p>
+        </div>
+
+        <div class="case-list">
+          <!-- PROJECT 01: AURA -->
+          <article class="case-card">
+            <div>
+              <div class="case-meta">
+                <span class="case-num">01</span>
+                <span class="case-cat">Systems / Linux / Networking / Academic Team Research</span>
+              </div>
+              <h3 class="case-title">AURA — Find the cause before changing the system.</h3>
+              <p class="case-subtitle">
+                Adaptive Root-Cause-Aware Control for Tail-Latency Optimization in Linux Host Networking.
+              </p>
+              <div class="case-facts">
+                <p>
+                  <strong>Problem</strong>
+                  Networked services experience tail-latency spikes from distinct kernel bottlenecks — CPU scheduling contention vs. softirq packet processing — where blind tuning can degrade latency.
+                </p>
+                <p>
+                  <strong>My Contribution</strong>
+                  Built and integrated the unified runtime daemon, HTTP ingestion server, monotonic freshness and boot-identity validation, Linux 5.x/6.x <code>/proc/net/softnet_stat</code> column-12 parsing, and HTTP 503 backpressure ordering alongside teammate workload-client and cgroup/RPS modules.
+                </p>
+                <p>
+                  <strong>Safeguards</strong>
+                  Observe-only by default; active <code>cgroup v2</code> mitigation remains experimental and requires Linux cgroup delegation with slice allowlist and rollback checks.
+                </p>
+              </div>
+              <p class="tech-line">Python · Linux /proc &amp; PSI · cgroups v2 · JSON Schema Draft 2020-12 · pytest</p>
+              <a class="repo-link" href="https://github.com/PrasannaMarihalkar/AURA-Linux-Host-Networking" target="_blank" rel="noopener noreferrer">
+                Inspect repository →
+              </a>
+            </div>
+
+            <div class="case-visual">
+              <img
+                src="/assets/aura-flow.svg"
+                alt="AURA flow from Linux /proc telemetry to bottleneck diagnosis, controller gate, and observe-only or guarded cgroup action"
+                width="520"
+                height="220"
+              />
+              <div class="metric-strip">
+                <div class="metric-box">
+                  <span class="metric-val">189 passed, 1 skipped</span>
+                  <span class="metric-lbl">WSL2 Linux pytest suite</span>
+                </div>
+                <div class="metric-box">
+                  <span class="metric-val">4 / 4 Python CI</span>
+                  <span class="metric-lbl">Python 3.10–3.13 CI matrix</span>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <!-- PROJECT 02: MERIDIAN -->
+          <article class="case-card">
+            <div>
+              <div class="case-meta">
+                <span class="case-num">02</span>
+                <span class="case-cat">C++ / Trading Infrastructure / Backend Engineering</span>
+              </div>
+              <h3 class="case-title">Meridian — A study in matching, execution, and market surveillance.</h3>
+              <p class="case-subtitle">
+                Simulated trading venue pairing a standalone C++20 matching engine with a PostgreSQL-authoritative ledger.
+              </p>
+              <div class="case-facts">
+                <p>
+                  <strong>Architecture</strong>
+                  Explicitly separates the standalone C++20 price-time matching engine (research and IPC benchmark component) from the PostgreSQL-authoritative execution, risk collar, and double-entry accounting workflows.
+                </p>
+                <p>
+                  <strong>My Contribution</strong>
+                  Implemented the C++20 order book, TypeScript/Node.js REST &amp; WebSocket backend, PostgreSQL triggers and <code>v_trade_blotter</code> view, RBAC enforcement, and cosine-similarity trade surveillance.
+                </p>
+                <p>
+                  <strong>Scope</strong>
+                  Simulated venue built for systems and database study — not a live exchange or production trading platform.
+                </p>
+              </div>
+              <p class="tech-line">C++20 · TypeScript · Node.js · PostgreSQL 16 / PGlite · WebSockets · ASan / UBSan</p>
+              <a class="repo-link" href="https://github.com/PrasannaMarihalkar/Meridian-Trading-Surveillance" target="_blank" rel="noopener noreferrer">
+                Inspect repository →
+              </a>
+            </div>
+
+            <div class="case-visual">
+              <img
+                src="/assets/meridian-flow.svg"
+                alt="Meridian architectural boundary separating the standalone C++20 matching engine from the PostgreSQL-authoritative ledger and surveillance pipeline"
+                width="520"
+                height="220"
+              />
+              <div class="metric-strip">
+                <div class="metric-box">
+                  <span class="metric-val">2.81M orders/sec</span>
+                  <span class="metric-lbl">In-process C++20 benchmark (p50 201 ns, p99 1.11 µs, WSL2)</span>
+                </div>
+                <div class="metric-box">
+                  <span class="metric-val">10 / 10 CI jobs</span>
+                  <span class="metric-lbl">PG16, PGlite, ASan/UBSan, IPC bridge</span>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <!-- PROJECT 03: CPP LOCK-FREE QUEUE -->
+          <article class="case-card">
+            <div>
+              <div class="case-meta">
+                <span class="case-num">03</span>
+                <span class="case-cat">C++ / Concurrency / Performance</span>
+              </div>
+              <h3 class="case-title">Lock-Free SPSC Queue — Making concurrency measurable.</h3>
+              <p class="case-subtitle">
+                Header-only C++17 single-producer single-consumer ring buffer benchmarked against a mutex baseline.
+              </p>
+              <div class="case-facts">
+                <p>
+                  <strong>Problem</strong>
+                  Mutex-protected queues suffer severe p99 and p99.9 latency spikes under contention from kernel lock handoffs and cache-line bouncing.
+                </p>
+                <p>
+                  <strong>My Contribution</strong>
+                  Built a zero-dependency SPSC ring buffer with 64-byte cache-line isolation, <code>acquire</code>/<code>release</code> memory ordering without CAS, explicit destructor draining for non-default types, and <code>NDEBUG</code>-safe tests.
+                </p>
+                <p>
+                  <strong>Benchmark Context</strong>
+                  Measured in WSL2 Ubuntu (<code>g++ -O3 -DNDEBUG</code>, 20M <code>uint64_t</code> items, 65,536 capacity, unpinned threads); unpinned OS scheduling noise remains visible in <code>max</code> outliers.
+                </p>
+              </div>
+              <p class="tech-line">C++17 · std::atomic (acquire/release) · alignas(64) · CMake · ASan / UBSan / TSan</p>
+              <a class="repo-link" href="https://github.com/PrasannaMarihalkar/cpp-lockfree-queue" target="_blank" rel="noopener noreferrer">
+                Inspect repository →
+              </a>
+            </div>
+
+            <div class="case-visual">
+              <img
+                src="/assets/spsc-flow.svg"
+                alt="C++17 SPSC Ring Buffer showing producer and consumer on isolated 64-byte cache lines with acquire/release ordering"
+                width="520"
+                height="190"
+              />
+              <div class="metric-strip">
+                <div class="metric-box">
+                  <span class="metric-val">375.9M–468.9M items/s</span>
+                  <span class="metric-lbl">vs. 7.8M–8.3M items/s std::mutex baseline</span>
+                </div>
+                <div class="metric-box">
+                  <span class="metric-val">424 ns p99 RTT</span>
+                  <span class="metric-lbl">vs. 8.1–10.7 µs mutex · 5/5 sanitizer pass</span>
+                </div>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 3: MORE ENGINEERING WORK -->
+    <section id="more-work" class="section">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <p class="section-kicker">More Engineering Work</p>
+            <h2 class="section-title">Networking primitives and backend systems.</h2>
+          </div>
+        </div>
+
+        <div class="work-list">
+          <div class="work-row">
+            <a class="work-name" href="https://github.com/PrasannaMarihalkar/udp-gap-detector" target="_blank" rel="noopener noreferrer">udp-gap-detector</a>
+            <p class="work-desc">UDP sequence-gap detection, late-arrival gap fill accounting, and kernel <code>SO_RCVBUF</code> drop diagnostics.</p>
+            <span class="work-tag">C++17 · ASan/UBSan CI</span>
+          </div>
+          <div class="work-row">
+            <a class="work-name" href="https://github.com/PrasannaMarihalkar/tcp-latency-lab" target="_blank" rel="noopener noreferrer">tcp-latency-lab</a>
+            <p class="work-desc">TCP echo latency harness evaluating Nagle, <code>TCP_NODELAY</code>, <code>TCP_QUICKACK</code>, and CPU core pinning.</p>
+            <span class="work-tag">C++17 · ASan/UBSan CI</span>
+          </div>
+          <div class="work-row">
+            <a class="work-name" href="https://github.com/PrasannaMarihalkar/multicast-orderbook" target="_blank" rel="noopener noreferrer">multicast-orderbook</a>
+            <p class="work-desc">UDP multicast exchange simulator and L2 order-book feed handler with gap detection and snapshot recovery.</p>
+            <span class="work-tag">C++17 · ASan/TSan CI</span>
+          </div>
+          <div class="work-row">
+            <a class="work-name" href="https://github.com/PrasannaMarihalkar/socratic-mirror" target="_blank" rel="noopener noreferrer">socratic-mirror</a>
+            <p class="work-desc">AI-assisted Socratic learning application built with FastAPI, React, bounded validation, and per-session rate limiting.</p>
+            <span class="work-tag">FastAPI · React · CI</span>
+          </div>
+          <div class="work-row">
+            <a class="work-name" href="https://github.com/PrasannaMarihalkar/Project-Management-System" target="_blank" rel="noopener noreferrer">Project-Management-System</a>
+            <p class="work-desc">Django-based team academic Kanban tracker with hardened session, CSV, and XSS controls (19 passing tests).</p>
+            <span class="work-tag">Team Academic · Django</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 4: ABOUT & CAPABILITIES -->
+    <section id="about" class="section">
+      <div class="container two-col">
+        <div class="about-copy">
+          <p class="section-kicker">About</p>
+          <h2 class="section-title about-title">Focused on how software behaves beneath the abstraction.</h2>
+          <p>
+            I am a Computer Science undergraduate at PES University, RR Campus, interested in C++, Linux,
+            networking, systems, performance, and backend engineering.
+          </p>
+          <p>
+            I enjoy building, benchmarking, testing, and debugging software under real constraints —
+            using sanitizers, reproducible harnesses, and automated CI to verify how systems behave rather than assuming they do.
+          </p>
+        </div>
+
+        <div>
+          <p class="section-kicker">Technical Capabilities</p>
+          <div class="cap-grid">
+            <div class="cap-card">
+              <h3>Systems</h3>
+              <p>C++17/20, Python, Linux, concurrency, memory and performance fundamentals.</p>
+            </div>
+            <div class="cap-card">
+              <h3>Networking</h3>
+              <p>POSIX sockets, TCP, UDP, multicast, packet processing, latency measurement.</p>
+            </div>
+            <div class="cap-card">
+              <h3>Backend &amp; Data</h3>
+              <p>Node.js, TypeScript, PostgreSQL, FastAPI, Django, REST APIs.</p>
+            </div>
+            <div class="cap-card">
+              <h3>Engineering Tools</h3>
+              <p>Git, CMake, Docker, GitHub Actions, pytest, ASan, UBSan, TSan.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 5: COMPETITIVE PROGRAMMING -->
+    <section class="section">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <p class="section-kicker">Competitive Programming</p>
+            <h2 class="section-title">Algorithmic practice.</h2>
+          </div>
+        </div>
+
+        <div class="cp-grid">
+          <div class="cp-card">
+            <div>
+              <h3 class="cp-platform">Codeforces</h3>
+              <p class="cp-stats">Handle: PrasannaCM5 · Current 1228 · Peak 1293 · 461 solved</p>
+            </div>
+            <a class="repo-link" href="https://codeforces.com/profile/PrasannaCM5" target="_blank" rel="noopener noreferrer">Profile →</a>
+          </div>
+          <div class="cp-card">
+            <div>
+              <h3 class="cp-platform">LeetCode</h3>
+              <p class="cp-stats">Handle: Prasanna_C_Marihalkar · 153 solved · Contest rating 1596</p>
+            </div>
+            <a class="repo-link" href="https://leetcode.com/u/Prasanna_C_Marihalkar" target="_blank" rel="noopener noreferrer">Profile →</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 6: CONTACT -->
+    <section id="contact" class="contact-section">
+      <div class="container contact-box">
+        <div>
+          <p class="section-kicker">Contact</p>
+          <h2>Have a problem worth engineering? Let’s talk.</h2>
+        </div>
+        <div class="contact-links">
+          <a class="btn-primary" href="mailto:prasannacm.in@gmail.com">prasannacm.in@gmail.com</a>
+          <a class="btn-secondary" href="https://linkedin.com/in/prasanna-marihalkar-a4162a332" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+          <a class="btn-secondary" href="https://github.com/PrasannaMarihalkar" target="_blank" rel="noopener noreferrer">GitHub</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <span>Prasanna Marihalkar · PES University</span>
+      <span>Built with Astro &amp; TypeScript · <a href="https://github.com/PrasannaMarihalkar/PrasannaMarihalkar.github.io" target="_blank" rel="noopener noreferrer">Source</a></span>
+    </div>
+  </footer>
+
+  <script>
+    const btn = document.getElementById('menu-toggle');
+    const nav = document.getElementById('primary-nav');
+    if (btn && nav) {
+      btn.addEventListener('click', () => {
+        const expanded = btn.getAttribute('aria-expanded') === 'true';
+        btn.setAttribute('aria-expanded', String(!expanded));
+        nav.classList.toggle('is-open', !expanded);
+      });
+      nav.querySelectorAll('a').forEach((link) => {
+        link.addEventListener('click', () => {
+          btn.setAttribute('aria-expanded', 'false');
+          nav.classList.remove('is-open');
+        });
+      });
+    }
+  </script>
+</Layout>

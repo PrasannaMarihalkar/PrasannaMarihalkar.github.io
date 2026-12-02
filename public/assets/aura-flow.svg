@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 520 220" width="520" height="220" role="img" aria-label="AURA pipeline: Linux telemetry to root-cause diagnosis to controller decision and guarded action">
+  <rect width="520" height="220" rx="6" fill="#FAF8F4" stroke="#DAD5CC" stroke-width="1.2"/>
+  <text x="20" y="26" font-family="ui-monospace, monospace" font-size="11" fill="#635F59" letter-spacing="1">FIG. 01 — ROOT-CAUSE CONTROL FLOW</text>
+  <line x1="20" y1="36" x2="500" y2="36" stroke="#DAD5CC" stroke-width="1"/>
+
+  <rect x="20" y="50" width="224" height="68" rx="4" fill="#F4F1EA" stroke="#181818" stroke-width="1.2"/>
+  <text x="32" y="70" font-family="ui-monospace, monospace" font-size="11" fill="#C93E1F" font-weight="600">01 / TELEMETRY</text>
+  <text x="32" y="90" font-family="sans-serif" font-size="14" font-weight="600" fill="#181818">Linux /proc &amp; PSI</text>
+  <text x="32" y="107" font-family="ui-monospace, monospace" font-size="11" fill="#635F59">softnet_stat col-12</text>
+
+  <line x1="244" y1="84" x2="270" y2="84" stroke="#181818" stroke-width="1.5"/>
+  <polygon points="270,80 276,84 270,88" fill="#181818"/>
+
+  <rect x="276" y="50" width="224" height="68" rx="4" fill="#F4F1EA" stroke="#181818" stroke-width="1.2"/>
+  <text x="288" y="70" font-family="ui-monospace, monospace" font-size="11" fill="#C93E1F" font-weight="600">02 / DIAGNOSIS</text>
+  <text x="288" y="90" font-family="sans-serif" font-size="14" font-weight="600" fill="#181818">Bottleneck Class</text>
+  <text x="288" y="107" font-family="ui-monospace, monospace" font-size="11" fill="#635F59">CPU vs. softirq load</text>
+
+  <line x1="388" y1="118" x2="388" y2="132" stroke="#181818" stroke-width="1.5"/>
+  <polygon points="384,132 388,138 392,132" fill="#181818"/>
+
+  <rect x="276" y="138" width="224" height="68" rx="4" fill="#F4F1EA" stroke="#181818" stroke-width="1.2"/>
+  <text x="288" y="158" font-family="ui-monospace, monospace" font-size="11" fill="#C93E1F" font-weight="600">03 / DECISION</text>
+  <text x="288" y="178" font-family="sans-serif" font-size="14" font-weight="600" fill="#181818">Controller Gate</text>
+  <text x="288" y="195" font-family="ui-monospace, monospace" font-size="11" fill="#635F59">freshness + boot_id</text>
+
+  <line x1="276" y1="172" x2="250" y2="172" stroke="#E65332" stroke-width="1.5"/>
+  <polygon points="250,168 244,172 250,176" fill="#E65332"/>
+
+  <rect x="20" y="138" width="224" height="68" rx="4" fill="#181818"/>
+  <text x="32" y="158" font-family="ui-monospace, monospace" font-size="11" fill="#F47152" font-weight="600">04 / SAFEGUARD</text>
+  <text x="32" y="178" font-family="sans-serif" font-size="14" font-weight="600" fill="#F4F1EA">Observe / Guarded</text>
+  <text x="32" y="195" font-family="ui-monospace, monospace" font-size="11" fill="#DAD5CC">cgroup v2 rollback</text>
+</svg>
